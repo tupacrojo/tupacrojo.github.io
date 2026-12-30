@@ -47,7 +47,9 @@ const secciones = [
         <ul className="mt-4 list-disc space-y-2 pl-6 marker:text-orange-500">
           <li>Responder consultas y brindar atención al cliente.</li>
           <li>Coordinar turnos, cotizaciones y servicios fotográficos.</li>
-          <li>Enviar comunicaciones relacionadas con los servicios solicitados.</li>
+          <li>
+            Enviar comunicaciones relacionadas con los servicios solicitados.
+          </li>
           <li>
             Comprender el uso del sitio y medir el rendimiento de nuestras
             comunicaciones y campañas.
@@ -132,9 +134,9 @@ const secciones = [
     contenido: (
       <p>
         Conservamos los datos de contacto y el historial de conversación
-        mientras exista una relación comercial o sean necesarios para atender
-        tu solicitud y cumplir obligaciones legales o administrativas. Cuando
-        dejan de ser necesarios, procuramos eliminarlos o anonimizarlos.
+        mientras exista una relación comercial o sean necesarios para atender tu
+        solicitud y cumplir obligaciones legales o administrativas. Cuando dejan
+        de ser necesarios, procuramos eliminarlos o anonimizarlos.
       </p>
     ),
   },
@@ -167,9 +169,9 @@ const secciones = [
     titulo: "7. Seguridad",
     contenido: (
       <p>
-        Adoptamos medidas razonables para proteger la información contra
-        accesos no autorizados, pérdida o alteración. Ningún medio de transmisión
-        o almacenamiento puede garantizar seguridad absoluta.
+        Adoptamos medidas razonables para proteger la información contra accesos
+        no autorizados, pérdida o alteración. Ningún medio de transmisión o
+        almacenamiento puede garantizar seguridad absoluta.
       </p>
     ),
   },
@@ -227,9 +229,9 @@ export default function PoliticaDePrivacidad() {
         <div className="space-y-10 text-base leading-7 text-neutral-300">
           <p>
             El Taller de Fotografía de Julián Rodríguez (“nosotros”) respeta tu
-            privacidad y se compromete a proteger los datos personales de quienes
-            se comunican con nosotros a través de WhatsApp, este sitio y otros
-            canales digitales.
+            privacidad y se compromete a proteger los datos personales de
+            quienes se comunican con nosotros a través de WhatsApp, este sitio y
+            otros canales digitales.
           </p>
 
           {secciones.map((seccion) => (
