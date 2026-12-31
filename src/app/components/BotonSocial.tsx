@@ -26,7 +26,9 @@ const BotonSocial: React.FC<MyComponentProps> = ({
       href={href}
       target={href.startsWith("mailto:") ? undefined : "_blank"}
       rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
-      aria-label={nombrePixel === "Mail" ? "Enviar correo a Tupac Rodríguez" : nombrePixel}
+      aria-label={
+        nombrePixel === "Mail" ? "Enviar correo a Tupac Rodríguez" : nombrePixel
+      }
       className="social-link"
     >
       {children}
