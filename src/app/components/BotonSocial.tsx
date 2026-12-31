@@ -17,16 +17,17 @@ const BotonSocial: React.FC<MyComponentProps> = ({
     <Link
       onClick={() => {
         if (nombrePixel) {
-          window.fbq("trackCustom", `Click${nombrePixel}`, {
+          window.fbq?.("trackCustom", `Click${nombrePixel}`, {
             event: `Click en ${nombrePixel}`,
             timestamp: new Date().toISOString(),
           });
         }
       }}
       href={href}
-      target="_blank"
-      type="button"
-      className="text-orange-700 border border-orange-700 hover:bg-orange-700 hover:text-white focus:ring-4 focus:outline-none focus:ring-orange-300 font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center dark:border-orange-500 dark:text-orange-500 dark:hover:text-white dark:focus:ring-orange-800 dark:hover:bg-orange-500 transition-all duration-100"
+      target={href.startsWith("mailto:") ? undefined : "_blank"}
+      rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
+      aria-label={nombrePixel === "Mail" ? "Enviar correo a Tupac Rodríguez" : nombrePixel}
+      className="social-link"
     >
       {children}
     </Link>

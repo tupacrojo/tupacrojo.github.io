@@ -3,11 +3,10 @@ import TextoResaltado from "./TextoResaltado";
 
 function QuienSoy() {
   return (
-    <div className="flex flex-col items-center w-5/6 lg:w-2/5 rounded-xl space-y-2">
-      <div className="flex flex-row items-center space-x-3">
-        <h2 className="text-3xl lg:text-6xl">Soy</h2>
-      </div>
-      <div className="flex flex-col space-y-2 text-base lg:text-2xl">
+    <div className="about-copy">
+      <p className="section-label">Un poco sobre mí</p>
+      <h2 className="section-title">Soy<span>.</span></h2>
+      <div className="bio-text">
         <TextoResaltado
           texto="En el que piensan cuando se tiene que solucionar algo tecnológico quizás porque desde chico me interese en todo, demasiado curioso."
           palabrasResaltadas={["solucionar", "tecnológico", "curioso"]}

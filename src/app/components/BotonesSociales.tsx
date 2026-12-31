@@ -3,7 +3,7 @@ import BotonSocial from "./BotonSocial";
 
 function BotonesSociales() {
   return (
-    <div className="flex flex-row pt-2 sm:pt-4 space-x-2 justify-around">
+    <div className="social-links">
       {/* <BotonSocial href="https://www.youtube.com/channel/UCalW6c_G8Lzh5_VgEMl5cQQ">
         <svg
           className="w-3 h-3 lg:w-6 lg:h-6"
@@ -75,7 +75,7 @@ function BotonesSociales() {
       </BotonSocial> */}
       <BotonSocial
         nombrePixel="Mail"
-        href="mailto::tupacrodriguez2003@gmail.com"
+        href="mailto:tupacrodriguez2003@gmail.com"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

@@ -5,8 +5,10 @@ import QuienSoy from "@/app/components/QuienSoy";
 import Stack from "@/app/components/Stack";
 import CardWork from "@/app/components/CardWork";
 import Link from "next/link";
+import { useRef } from "react";
 
 export default function Home() {
+  const videoRef = useRef<HTMLVideoElement>(null);
   function calcularEdad(nacimiento: Date) {
     const hoy = new Date();
     let años = hoy.getFullYear() - nacimiento.getFullYear();
@@ -31,111 +33,88 @@ export default function Home() {
 
   return (
     <>
-      <div
+      <header className="site-header shell">
+        <a className="brand" href="#cabecera" aria-label="Tupac Rodríguez, volver al inicio">TR<span>.</span></a>
+        <nav className="site-nav" aria-label="Navegación principal">
+          <a href="#section1">Sobre mí</a>
+          <a href="#section2">Trabajos</a>
+          <a className="nav-contact" href="mailto:tupacrodriguez2003@gmail.com">Contacto <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+      <main>
+      <section
         id="cabecera"
-        className="min-h-screen flex flex-col sm:flex-row flex-nowrap content-center items-center justify-center sm:space-x-4"
+        className="hero shell"
       >
+        <div className="hero-copy">
+          <p className="section-label hero-label"><span></span> Portfolio personal</p>
+          <h1 className="hero-title">Tupac<br /><span>Rodríguez</span><span className="title-dot">.</span></h1>
+          <p className="hero-age"><strong>{edad.años}</strong> años</p>
+          <div className="hero-roles">
+            <p onClick={() => window.fbq?.("trackCustom", "ClickProgramador", { event: "Click en el texto que solo hace hover", timestamp: new Date().toISOString() })}>Programador</p>
+            <p onClick={() => window.fbq?.("trackCustom", "ClickTecnico", { event: "Click en el texto que solo hace hover", timestamp: new Date().toISOString() })}>Técnico Electrónico</p>
+            <p onClick={() => window.fbq?.("trackCustom", "ClickFotografo", { event: "Click en el texto que solo hace hover", timestamp: new Date().toISOString() })}>Fotógrafo</p>
+          </div>
+          <BotonesSociales />
+        </div>
+        <div className="portrait-wrap">
+          <div className="portrait-caption"><span>CREAR</span><span> / </span><span>RESOLVER</span></div>
         <div
           onMouseEnter={() => {
-            window.fbq("trackCustom", "HoverImage", {
+            window.fbq?.("trackCustom", "HoverImage", {
               event: "Hover sobre la imagen",
               timestamp: new Date().toISOString(),
             });
+            if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches && videoRef.current) {
+              videoRef.current.currentTime = 0;
+              void videoRef.current.play().catch(() => {});
+            }
           }}
+          onMouseLeave={() => videoRef.current?.pause()}
           onClick={() => {
-            window.fbq("trackCustom", "ClickImage", {
+            window.fbq?.("trackCustom", "ClickImage", {
               event: "Click en la imagen",
               timestamp: new Date().toISOString(),
             });
           }}
-          className="image-container flex w-48 h-48 lg:w-96 lg:h-96 group rounded-full border-4 border-orange-700"
+          className="image-container group"
         >
           <Image
             src="/TupirfilBYN.png"
             width={698}
             height={698}
-            alt="imagen de perfil"
-            className="block rounded-full group-hover:hidden"
+            alt="Retrato de Tupac Rodríguez"
+            className="portrait-image"
+            priority
           />
           <video
-            className="hidden rounded-full group-hover:block"
+            ref={videoRef}
+            className="portrait-video"
             src="/Tupirfil.mp4"
             loop
             muted
-            autoPlay
-            onMouseEnter={(e) => {
-              e.currentTarget.currentTime = 0;
-              e.currentTarget.play();
-            }}
+            preload="none"
+            playsInline
+            aria-hidden="true"
           ></video>
         </div>
-        <div className="flex flex-col max-w-min">
-          <div className="flex flex-col justify-between">
-            <div className="flex flex-row justify-between items-center">
-              <h1 className="max-w-fit font-bold text-5xl lg:text-8xl cursor-default select-none">
-                Tupac
-              </h1>
-              <div className="flex flex-col opacity-40 hover:opacity-100 transition-opacity duration-75">
-                <p className="text-xl cursor-default select-none ">
-                  <strong>{edad.años}</strong> años
-                </p>
-              </div>
-            </div>
-            <h1 className="max-w-fit font-bold text-5xl lg:text-8xl cursor-default select-none">
-              Rodríguez
-            </h1>
-          </div>
-          <BotonesSociales />
-          <div className="flex flex-row space-x-2 justify-between">
-            <p
-              onClick={() => {
-                window.fbq("trackCustom", "ClickProgramador", {
-                  event: "Click en el texto que solo hace hover",
-                  timestamp: new Date().toISOString(),
-                });
-              }}
-              className="opacity-40 hover:opacity-100 transition-opacity duration-75 text-base lg:text-xl pt-2 cursor-default select-none"
-            >
-              Programador
-            </p>
-            <p
-              onClick={() => {
-                window.fbq("trackCustom", "ClickTecnico", {
-                  event: "Click en el texto que solo hace hover",
-                  timestamp: new Date().toISOString(),
-                });
-              }}
-              className="opacity-40 text-nowrap hover:opacity-100 transition-opacity duration-75 text-base lg:text-xl pt-2 cursor-default select-none"
-            >
-              Técnico Electrónico
-            </p>
-            <p
-              onClick={() => {
-                window.fbq("trackCustom", "ClickFotografo", {
-                  event: "Click en el texto que solo hace hover",
-                  timestamp: new Date().toISOString(),
-                });
-              }}
-              className="opacity-40 hover:opacity-100 transition-opacity duration-75 text-base lg:text-xl pt-2 cursor-default select-none"
-            >
-              Fotógrafo
-            </p>
-          </div>
+        <span className="portrait-index" aria-hidden="true">TR / 03</span>
         </div>
-      </div>
-      <div
+        <a className="scroll-hint" href="#section1">Deslizá para conocerme <span aria-hidden="true">↓</span></a>
+      </section>
+      <section
         id="section1"
-        className="min-h-screen flex flex-col sm:flex-row px-4 space-x-4 items-center justify-around py-4"
+        className="about-section shell"
       >
         <QuienSoy />
         <Stack />
-      </div>
-      <div
+      </section>
+      <section
         id="section2"
-        className="min-h-screen flex flex-col items-center lg:space-x-4 justify-center space-y-6 py-6"
+        className="work-section shell"
       >
-        <h2 className="text-6xl font-bold">Trabajos</h2>
-        <div className="flex flex-col flex-wrap content-around justify-evenly space-y-2 xl:space-x-4 lg:space-y-0 lg:flex-row min-h-screen">
+        <div className="work-heading"><div><p className="section-label">Una selección de proyectos</p><h2>Trabajos<span>.</span></h2></div><span className="work-arrow" aria-hidden="true">↘</span></div>
+        <div className="work-grid">
           {/* <CardWork
             title="Full Stack"
             content={
@@ -177,13 +156,14 @@ export default function Home() {
             footer={
               <Link
                 onClick={() => {
-                  window.fbq("trackCustom", "ClickDemoProyectoFinal", {
+                  window.fbq?.("trackCustom", "ClickDemoProyectoFinal", {
                     event: "Click en el demo de proyecto final",
                     timestamp: new Date().toISOString(),
                   });
                 }}
                 className="text-orange-400 hover:text-orange-500"
                 href="https://tupacrodriguez.com.ar/ProyectoFinal"
+                aria-label="Ver demo de Proyecto Final"
               >
                 Demo
               </Link>
@@ -225,20 +205,23 @@ export default function Home() {
             footer={
               <Link
                 onClick={() => {
-                  window.fbq("trackCustom", "ClickLiafControl", {
+                  window.fbq?.("trackCustom", "ClickLiafControl", {
                     event: "Click en LiafControl",
                     timestamp: new Date().toISOString(),
                   });
                 }}
                 className="text-orange-400 hover:text-orange-500"
                 href="https://liafcontrol.com/"
+                aria-label="Ver demo de LiafControl"
               >
                 Demo
               </Link>
             }
           />
         </div>
-      </div>
+      </section>
+      </main>
+      <footer className="site-footer shell"><a className="brand" href="#cabecera">TR<span>.</span></a><p>Tupac Rodríguez</p><div><Link href="/privacidad">Privacidad</Link><Link href="/terminos-y-condiciones">Términos y condiciones</Link></div></footer>
     </>
   );
 }

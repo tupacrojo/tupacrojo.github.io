@@ -7,15 +7,14 @@ interface MyComponentProps {
 
 function FilaStack({ title, children }: MyComponentProps) {
   return (
-    <>
+    <div className="stack-group">
       {title && (
-        <p className="ml-1.5 font-black  w-fit p-2 rounded-lg">{title}</p>
+        <h3>{title}</h3>
       )}
-      <div className="space-x-2 space-y-2 flex flex-row flex-wrap justify-center items-center bg-orange-200 bg-opacity-10 p-4 rounded-xl">
-        <div></div>
+      <div className="stack-items">
         {children}
       </div>
-    </>
+    </div>
   );
 }
 

@@ -4,7 +4,8 @@ import FilaStack from "./FilaStack";
 
 function Stack() {
   return (
-    <div className="flex flex-col w-5/6 lg:w-2/5 space-y-4">
+    <div className="stack">
+      <p className="section-label">Herramientas y conocimientos</p>
       <FilaStack title="Programacion">
         <BotonTecno title="Tailwind">
           <svg
